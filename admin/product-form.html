@@ -3,21 +3,24 @@
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Product</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
+        <title>Admin · Product · Voltix</title>
+        <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/css/base.css">
         <link rel="stylesheet" href="css/admin.css">
       </head>
       <body>
         <header class="admin-header">
-  <strong>[Shop name] · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
+  <div class="admin-header__inner">
+    <a href="index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="32" height="32"><span>Voltix <small>Admin</small></span></a>
+    <nav class="site-nav" aria-label="Admin">
+      <a href="index.html">Dashboard</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="orders.html">Orders</a>
+      <a href="customers.html">Customers</a>
+      <button type="button" id="logout-button" class="btn btn--secondary btn--sm">Log out</button>
+    </nav>
+  </div>
 </header>
         <main class="container">
           <a href="products.html">← Back to products</a>

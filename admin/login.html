@@ -3,13 +3,14 @@
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Admin · Log in</title>
-      <link rel="stylesheet" href="../shared/css/base.css">
+      <title>Admin · Log in · Voltix</title>
+      <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/css/base.css">
       <link rel="stylesheet" href="css/admin.css">
     </head>
     <body>
 
-      <main class="container">
+      <main class="container auth-page"><div class="auth-card">
         <h1>Admin login</h1>
 <form id="login-form" novalidate>
   <div class="field"><label for="email">Email</label><input id="email" type="email" required><small data-error-for="email"></small></div>
@@ -17,7 +18,7 @@
   <button type="submit" class="btn">Log in</button>
 </form>
 <p id="message" hidden></p>
-      </main>
+      </div></main>
 
       <!-- Order matters: config → api → ui → this page's script -->
       <script src="../shared/js/config.js"></script>

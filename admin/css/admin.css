@@ -1,10 +1,17 @@
-/* Admin dashboard styles. Clear and functional beats fancy. */
-.admin-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
-                background: #1d2433; color: #fff; }
-.admin-header nav { display: flex; gap: 16px; align-items: center; }
-.admin-header a { color: #fff; }
-.page-head { display: flex; justify-content: space-between; align-items: center; }
-.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space); }
-.table { width: 100%; border-collapse: collapse; background: var(--color-surface); }
-.table th, .table td { padding: 10px; border-bottom: 1px solid var(--color-border); text-align: left; }
-/* TODO: stat card style, status badges (pending/paid/shipped/delivered/cancelled), low-stock rows */
+/* Voltix · admin dashboard styles. Sections: M0 layout, then one block per module. */
+
+/* ===== M0 · layout ===== */
+.page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: var(--space); }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space); margin-bottom: 24px; }
+
+/* ===== A1 · Dashboard ===== */
+/* TODO (A1): .stat-card, status bars */
+
+/* ===== A2 · Products ===== */
+/* TODO (A2): low-stock rows, image preview */
+
+/* ===== A3 · Categories & customers ===== */
+/* TODO (A3) */
+
+/* ===== A4 · Orders ===== */
+/* TODO (A4) */

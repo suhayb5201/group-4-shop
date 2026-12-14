@@ -1,9 +1,20 @@
-/* Customer shop styles. Make it look like YOUR brand. */
-.site-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
-               background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
-.site-header nav { display: flex; gap: 16px; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space); }
-.filters input { flex: 1 1 220px; width: auto; }
-.filters select { width: auto; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space); }
-/* TODO: .product-card, .product-detail, cart rows, order cards, responsive tweaks */
+/* Voltix · customer shop styles. Sections: M0 layout, then one block per module. */
+
+/* ===== M0 · layout ===== */
+.auth-nav .btn { padding: 5px 12px; }
+
+/* ===== S1 · Catalogue ===== */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: var(--space); }
+.filters input { flex: 1 1 240px; width: auto; }
+.filters select { width: auto; flex: 0 1 200px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+/* TODO (S1): .product-card, .product-detail */
+
+/* ===== S2 · Accounts ===== */
+/* TODO (S2) */
+
+/* ===== S3 · Cart ===== */
+/* TODO (S3): cart rows, quantity buttons */
+
+/* ===== S4 · Checkout & orders ===== */
+/* TODO (S4): order cards, summary */
