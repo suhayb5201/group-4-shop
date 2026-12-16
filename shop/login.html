@@ -1,54 +1,65 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Log in · Voltix</title>
-      <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../shared/css/base.css">
-      <link rel="stylesheet" href="css/shop.css">
-    </head>
-    <body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log in · Voltix</title>
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../shared/css/base.css" />
+<link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
 <header class="site-header">
-  <div class="site-header__inner">
-    <a href="index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="32" height="32"><span>Voltix</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Products</a>
-      <a href="cart.html">Cart <span class="badge badge--count" id="cart-count">0</span></a>
-      <a href="orders.html">My orders</a>
-      <span id="auth-nav" class="auth-nav"></span>
-    </nav>
-  </div>
+<div class="site-header__inner">
+<a href="index.html" class="logo">
+<img src="../assets/images/logo.svg" alt="" width="32" height="32" />
+<span>Voltix</span>
+</a>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html">Products</a>
+<a href="cart.html">
+Cart
+<span class="badge badge--count" id="cart-count">0</span>
+</a>
+<a href="orders.html">My orders</a>
+<span id="auth-nav" class="auth-nav"></span>
+</nav>
+</div>
 </header>
-
-
-      <main class="container auth-page"><div class="auth-card">
-        <h1>Log in</h1>
+<main class="container auth-page">
+<div class="auth-card">
+<h1>Log in</h1>
+<p class="text-muted">Welcome back! Log in to see your cart and orders.</p>
 <form id="login-form" novalidate>
-  <div class="field">
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" required>
-    <small data-error-for="email"></small>
-  </div>
-  <div class="field">
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required>
-    <small data-error-for="password"></small>
-  </div>
-  <button type="submit" class="btn">Log in</button>
+<div class="field">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" required />
+<small data-error-for="email"></small>
+</div>
+<div class="field">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required />
+<small data-error-for="password"></small>
+</div>
+<button type="submit" class="btn">Log in</button>
 </form>
 <p id="message" hidden></p>
-<p>No account? <a href="register.html">Create one</a></p>
-      </div></main>
+<p class="auth-switch">
+No account?
+<a href="register.html">Create one</a>
+</p>
+</div>
+</main>
 <footer class="site-footer">
-  <div class="container"><span>&copy; 2026 Voltix. Electronics &amp; accessories.</span><span>Front-End Development project &middot; Group 4</span></div>
+<div class="container">
+<span>&copy; 2026 Voltix. Electronics &amp; accessories.</span>
+<span>Front-End Development project &middot; Group 4</span>
+</div>
 </footer>
-
-
-      <!-- Order matters: config → api → ui → this page's script -->
-      <script src="../shared/js/config.js"></script>
-      <script src="../shared/js/api.js"></script>
-      <script src="../shared/js/ui.js"></script>
-      <script src="js/login.js"></script>
-    </body>
-    </html>
+<!-- Order matters: config → api → ui → this page's script -->
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/api.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
