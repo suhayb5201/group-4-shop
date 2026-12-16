@@ -1,47 +1,86 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Create account · Voltix</title>
-      <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../shared/css/base.css">
-      <link rel="stylesheet" href="css/shop.css">
-    </head>
-    <body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create account · Voltix</title>
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../shared/css/base.css" />
+<link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
 <header class="site-header">
-  <div class="site-header__inner">
-    <a href="index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="32" height="32"><span>Voltix</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Products</a>
-      <a href="cart.html">Cart <span class="badge badge--count" id="cart-count">0</span></a>
-      <a href="orders.html">My orders</a>
-      <span id="auth-nav" class="auth-nav"></span>
-    </nav>
-  </div>
+<div class="site-header__inner">
+<a href="index.html" class="logo">
+<img src="../assets/images/logo.svg" alt="" width="32" height="32" />
+<span>Voltix</span>
+</a>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html">Products</a>
+<a href="cart.html">
+Cart
+<span class="badge badge--count" id="cart-count">0</span>
+</a>
+<a href="orders.html">My orders</a>
+<span id="auth-nav" class="auth-nav"></span>
+</nav>
+</div>
 </header>
-
-
-      <main class="container auth-page"><div class="auth-card">
-        <h1>Create account</h1>
+<main class="container auth-page">
+<div class="auth-card">
+<h1>Create account</h1>
+<p class="text-muted">It takes less than a minute.</p>
 <form id="register-form" novalidate>
-  <div class="field"><label for="name">Name</label><input id="name" required><small data-error-for="name"></small></div>
-  <div class="field"><label for="email">Email</label><input id="email" type="email" required><small data-error-for="email"></small></div>
-  <div class="field"><label for="password">Password (min 6)</label><input id="password" type="password" required><small data-error-for="password"></small></div>
-  <div class="field"><label for="password_confirmation">Repeat password</label><input id="password_confirmation" type="password" required></div>
-  <button type="submit" class="btn">Create account</button>
+<div class="field">
+<label for="name">Full name</label>
+<input id="name" autocomplete="name" required />
+<small data-error-for="name"></small>
+</div>
+<div class="field">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" required />
+<small data-error-for="email"></small>
+</div>
+<div class="field">
+<label for="password">Password (min 6)</label>
+<input id="password" type="password" autocomplete="new-password" required />
+<small data-error-for="password"></small>
+</div>
+<div class="field">
+<label for="password_confirmation">Repeat password</label>
+<input
+id="password_confirmation"
+type="password"
+autocomplete="new-password"
+required
+/>
+<small data-error-for="password_confirmation"></small>
+</div>
+<div class="field">
+<label class="checkbox">
+<input type="checkbox" id="show-password" />
+Show password
+</label>
+</div>
+<button type="submit" class="btn">Create account</button>
 </form>
 <p id="message" hidden></p>
-      </div></main>
+<p class="auth-switch">
+Already have an account?
+<a href="login.html" id="login-link">Log in</a>
+</p>
+</div>
+</main>
 <footer class="site-footer">
-  <div class="container"><span>&copy; 2026 Voltix. Electronics &amp; accessories.</span><span>Front-End Development project &middot; Group 4</span></div>
+<div class="container">
+<span>&copy; 2026 Voltix. Electronics &amp; accessories.</span>
+<span>Front-End Development project &middot; Group 4</span>
+</div>
 </footer>
-
-
-      <!-- Order matters: config → api → ui → this page's script -->
-      <script src="../shared/js/config.js"></script>
-      <script src="../shared/js/api.js"></script>
-      <script src="../shared/js/ui.js"></script>
-      <script src="js/register.js"></script>
-    </body>
-    </html>
+<!-- Order matters: config → api → ui → this page's script -->
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/api.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
