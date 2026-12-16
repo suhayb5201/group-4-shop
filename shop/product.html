@@ -1,39 +1,46 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Product · Voltix</title>
-        <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <div class="site-header__inner">
-    <a href="index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="32" height="32"><span>Voltix</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Products</a>
-      <a href="cart.html">Cart <span class="badge badge--count" id="cart-count">0</span></a>
-      <a href="orders.html">My orders</a>
-      <span id="auth-nav" class="auth-nav"></span>
-    </nav>
-  </div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product · Voltix</title>
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../shared/css/base.css" />
+<link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="site-header__inner">
+<a href="index.html" class="logo">
+<img src="../assets/images/logo.svg" alt="" width="32" height="32" />
+<span>Voltix</span>
+</a>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html">Products</a>
+<a href="cart.html">
+Cart
+<span class="badge badge--count" id="cart-count">0</span>
+</a>
+<a href="orders.html">My orders</a>
+<span id="auth-nav" class="auth-nav"></span>
+</nav>
+</div>
 </header>
-        <main class="container">
-          <a href="index.html">← Back to products</a>
-  <article id="product" class="product-detail"></article>
-  <p id="message" hidden></p>
-        </main>
+<main class="container">
+<a href="index.html" class="back-link">← Back to products</a>
+<p id="message" hidden></p>
+<article id="product" class="product-detail"></article>
+</main>
 <footer class="site-footer">
-  <div class="container"><span>&copy; 2026 Voltix. Electronics &amp; accessories.</span><span>Front-End Development project &middot; Group 4</span></div>
+<div class="container">
+<span>&copy; 2026 Voltix. Electronics &amp; accessories.</span>
+<span>Front-End Development project &middot; Group 4</span>
+</div>
 </footer>
-
-
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/product.js"></script>
-      </body>
-      </html>
+<!-- Order matters: config → api → ui → this page's script -->
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/api.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
