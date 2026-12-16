@@ -1,50 +1,72 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Products · Voltix</title>
-        <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <div class="site-header__inner">
-    <a href="index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="32" height="32"><span>Voltix</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Products</a>
-      <a href="cart.html">Cart <span class="badge badge--count" id="cart-count">0</span></a>
-      <a href="orders.html">My orders</a>
-      <span id="auth-nav" class="auth-nav"></span>
-    </nav>
-  </div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Products · Voltix</title>
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../shared/css/base.css" />
+<link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="site-header__inner">
+<a href="index.html" class="logo">
+<img src="../assets/images/logo.svg" alt="" width="32" height="32" />
+<span>Voltix</span>
+</a>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html">Products</a>
+<a href="cart.html">
+Cart
+<span class="badge badge--count" id="cart-count">0</span>
+</a>
+<a href="orders.html">My orders</a>
+<span id="auth-nav" class="auth-nav"></span>
+</nav>
+</div>
 </header>
-        <main class="container">
-          <h1>Products</h1>
-  <form id="filters" class="filters">
-    <input id="search" type="search" placeholder="Search…" aria-label="Search">
-    <select id="category" aria-label="Category"><option value="">All categories</option></select>
-    <select id="sort" aria-label="Sort">
-      <option value="newest">Newest</option>
-      <option value="price_asc">Price: low to high</option>
-      <option value="price_desc">Price: high to low</option>
-      <option value="name">Name</option>
-    </select>
-  </form>
-  <p id="status" class="message message--info" hidden></p>
-  <div id="products" class="product-grid"></div>
-  <nav id="pagination" class="pagination"></nav>
-        </main>
+<main class="container">
+<section class="shop-hero">
+<h1>Tech that keeps up with you</h1>
+<p>Headphones, chargers, smart watches and everyday gadgets.</p>
+</section>
+<form id="filters" class="filters" role="search">
+<div class="filters__search">
+<label for="search" class="visually-hidden">Search products</label>
+<input id="search" type="search" placeholder="Search products…" autocomplete="off" />
+</div>
+<div>
+<label for="category" class="visually-hidden">Category</label>
+<select id="category">
+<option value="">All categories</option>
+</select>
+</div>
+<div>
+<label for="sort" class="visually-hidden">Sort by</label>
+<select id="sort">
+<option value="newest">Newest</option>
+<option value="price_asc">Price: low to high</option>
+<option value="price_desc">Price: high to low</option>
+<option value="name">Name (A–Z)</option>
+</select>
+</div>
+</form>
+<p id="result-count" class="result-count" aria-live="polite"></p>
+<p id="status" class="message message--info" hidden></p>
+<div id="products" class="product-grid"></div>
+<nav id="pagination" class="pagination" aria-label="Pages"></nav>
+</main>
 <footer class="site-footer">
-  <div class="container"><span>&copy; 2026 Voltix. Electronics &amp; accessories.</span><span>Front-End Development project &middot; Group 4</span></div>
+<div class="container">
+<span>&copy; 2026 Voltix. Electronics &amp; accessories.</span>
+<span>Front-End Development project &middot; Group 4</span>
+</div>
 </footer>
-
-
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/index.js"></script>
-      </body>
-      </html>
+<!-- Order matters: config → api → ui → this page's script -->
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/api.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
