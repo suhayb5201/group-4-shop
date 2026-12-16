@@ -1,20 +1,194 @@
-/* Voltix · customer shop styles. Sections: M0 layout, then one block per module. */
-
+/* =====================================================================
+Voltix · customer shop styles
+One section per module. Shared colours and buttons are in
+shared/css/base.css.
+===================================================================== */
 /* ===== M0 · layout ===== */
-.auth-nav .btn { padding: 5px 12px; }
-
+.auth-nav .btn {
+padding: 5px 12px;
+}
 /* ===== S1 · Catalogue ===== */
-.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: var(--space); }
-.filters input { flex: 1 1 240px; width: auto; }
-.filters select { width: auto; flex: 0 1 200px; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-/* TODO (S1): .product-card, .product-detail */
-
+.shop-hero {
+background: linear-gradient(120deg, var(--color-navy) 0%, #1e40af 100%);
+color: #fff;
+border-radius: 16px;
+padding: 32px 28px;
+margin-bottom: 24px;
+}
+.shop-hero h1 {
+margin-bottom: 6px;
+}
+.shop-hero p {
+margin: 0;
+color: #cbd5e8;
+}
+.filters {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 8px;
+}
+.filters__search {
+flex: 1 1 260px;
+}
+.filters select {
+min-width: 180px;
+}
+.result-count {
+margin: 8px 0 16px;
+color: var(--color-muted);
+font-size: 0.9rem;
+min-height: 1.2em;
+}
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+gap: 20px;
+}
+.product-grid > .empty-state {
+grid-column: 1 / -1;
+}
+.product-card {
+display: flex;
+flex-direction: column;
+overflow: hidden;
+padding: 0;
+transition:
+transform 0.15s,
+box-shadow 0.15s;
+}
+.product-card:hover {
+transform: translateY(-3px);
+box-shadow: var(--shadow-lg);
+}
+.product-card__media {
+position: relative;
+display: block;
+aspect-ratio: 4 / 3;
+background: var(--color-soft);
+}
+.product-card__media img,
+.product-detail__media img,
+.cart-item__media img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.product-card__flag {
+position: absolute;
+top: 10px;
+left: 10px;
+}
+.product-card__body {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 4px;
+padding: 16px 16px 0;
+flex: 1;
+}
+.product-card__category {
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+color: var(--color-muted);
+}
+.product-card__name {
+margin: 0;
+font-size: 1.02rem;
+font-weight: 600;
+}
+.product-card__name a {
+color: inherit;
+text-decoration: none;
+}
+.product-card__name a:hover {
+color: var(--color-primary);
+}
+.product-card__footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+padding: 14px 16px 16px;
+}
+.product-card__price {
+font-size: 1.1rem;
+font-weight: 800;
+}
+.product-detail {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 36px;
+margin-top: 8px;
+}
+.product-detail > .empty-state {
+grid-column: 1 / -1;
+}
+.product-detail__media {
+border-radius: var(--radius);
+overflow: hidden;
+background: var(--color-soft);
+aspect-ratio: 4 / 3;
+box-shadow: var(--shadow);
+}
+.product-detail__info {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+}
+.product-detail__info h1 {
+margin: 0;
+}
+.product-detail__price {
+margin: 0;
+font-size: 1.9rem;
+font-weight: 800;
+color: var(--color-primary);
+}
+.product-detail__description {
+color: var(--color-muted);
+margin: 6px 0;
+white-space: pre-line;
+}
+.product-detail__cart {
+width: 100%;
+border-top: 1px solid var(--color-border);
+padding-top: 16px;
+margin-top: 6px;
+}
+@media (max-width: 720px) {
+.product-detail {
+grid-template-columns: minmax(0, 1fr);
+gap: 20px;
+}
+.shop-hero {
+padding: 24px 20px;
+}
+.filters select {
+flex: 1 1 140px;
+min-width: 0;
+}
+}
+@media (max-width: 560px) {
+.product-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 12px;
+}
+.product-card__footer {
+flex-direction: column;
+align-items: stretch;
+}
+}
 /* ===== S2 · Accounts ===== */
-/* TODO (S2) */
-
+.auth-switch {
+margin: 18px 0 0;
+text-align: center;
+color: var(--color-muted);
+}
 /* ===== S3 · Cart ===== */
-/* TODO (S3): cart rows, quantity buttons */
-
+/* Wael adds the cart styles here. */
 /* ===== S4 · Checkout & orders ===== */
-/* TODO (S4): order cards, summary */
+/* Wael adds the checkout and orders styles here. */
