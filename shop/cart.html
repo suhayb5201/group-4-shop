@@ -1,34 +1,245 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Your cart</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <a href="index.html" class="logo">[Shop name]</a>
-  <nav>
-    <a href="index.html">Products</a>
-    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    <a href="orders.html">My orders</a>
-    <!-- TODO: show "Log in" or "Hi, name · Log out" depending on auth.isLoggedIn() -->
-  </nav>
-</header>
-        <main class="container">
-          <h1>Your cart</h1>
-  <div id="cart-items"></div>
-  <p class="cart-total">Total: <strong id="cart-total">0.00 LYD</strong></p>
-  <a href="checkout.html" id="checkout-link" class="btn">Go to checkout</a>
-  <p id="message" hidden></p>
-        </main>
-
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/cart.js"></script>
-      </body>
-      </html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your cart · Voltix</title>
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/shop.css" />
+  </head>
+  <body class="shop">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="logo">
+          <img src="../assets/images/logo.svg" alt="" width="34" height="34" />
+          <span>Voltix</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="index.html">Shop</a>
+          <a href="index.html#help">Help</a>
+          <a href="cart.html" class="nav-cart" aria-current="page">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="10" cy="20" r="1.4" fill="currentColor" />
+              <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+            </svg>
+            <span>Cart</span>
+            <span id="cart-count" class="cart-count" data-cart-count aria-label="items in cart">
+              0
+            </span>
+          </a>
+          <a href="orders.html">My orders</a>
+          <span id="nav-auth" class="nav-auth"></span>
+        </nav>
+      </div>
+      <nav class="dept-bar" aria-label="Departments">
+        <div class="dept-bar__inner">
+          <a href="index.html?dept=phones#catalogue">Phones &amp; Tablets</a>
+          <a href="index.html?dept=computers#catalogue">Computers</a>
+          <a href="index.html?dept=components#catalogue">PC Components</a>
+          <a href="index.html?dept=gaming#catalogue">Gaming</a>
+          <a href="index.html?dept=audio#catalogue">Audio</a>
+          <a href="index.html?dept=wearables#catalogue">Wearables</a>
+          <a href="index.html?dept=accessories#catalogue">Accessories</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="container page">
+      <h1>Your cart</h1>
+      <p id="message" hidden></p>
+      <div id="cart-layout" class="cart-layout" hidden>
+        <ul id="cart-items" class="cart-items"></ul>
+        <aside class="card cart-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Order summary</h2>
+          <p class="summary-row">
+            <span>Items</span>
+            <span id="cart-items-count">0</span>
+          </p>
+          <p class="summary-row">
+            <span>Delivery</span>
+            <span>Free</span>
+          </p>
+          <p class="summary-row summary-row--total cart-total">
+            <span>Total</span>
+            <strong id="cart-total">0 LYD</strong>
+          </p>
+          <a href="checkout.html" id="checkout-link" class="btn btn--lg btn--block">
+            Go to checkout
+          </a>
+          <button type="button" id="empty-cart" class="btn btn--secondary btn--block">
+            Empty cart
+          </button>
+        </aside>
+      </div>
+      <div id="cart-empty" class="empty-state" hidden>
+        <p>Your cart is empty.</p>
+        <a href="index.html" class="btn">Browse products</a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <section>
+          <a href="index.html" class="logo logo--light">
+            <img src="../assets/images/logo.svg" alt="" width="30" height="30" />
+            <span>Voltix</span>
+          </a>
+          <p class="site-footer__about">
+            Original electronics and accessories with official warranty, delivered across Libya.
+          </p>
+        </section>
+        <section aria-labelledby="footer-shop">
+          <h2 id="footer-shop">Shop</h2>
+          <ul>
+            <li><a href="index.html?dept=phones#catalogue">Phones &amp; Tablets</a></li>
+            <li><a href="index.html?dept=computers#catalogue">Computers</a></li>
+            <li><a href="index.html?dept=components#catalogue">PC Components</a></li>
+            <li><a href="index.html?dept=gaming#catalogue">Gaming</a></li>
+            <li><a href="index.html?dept=audio#catalogue">Audio</a></li>
+            <li><a href="index.html?dept=wearables#catalogue">Wearables</a></li>
+            <li><a href="index.html?dept=accessories#catalogue">Accessories</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-help">
+          <h2 id="footer-help">Help</h2>
+          <ul>
+            <li><a href="index.html#help">FAQ</a></li>
+            <li><a href="index.html#faq-delivery">Delivery</a></li>
+            <li><a href="index.html#faq-warranty">Warranty &amp; returns</a></li>
+            <li><a href="orders.html">Track my orders</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Contact us</h2>
+          <ul class="site-footer__contact">
+            <li><a data-contact="phone" href="#">Phone</a></li>
+            <li><a data-contact="email" href="#">Email</a></li>
+            <li><span data-contact="address"></span></li>
+            <li><span data-contact="hours"></span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="site-footer__bottom">
+        <div class="container">© 2026 Voltix · Group 4 Mini Shop</div>
+      </div>
+    </footer>
+    <nav class="mobile-bar" aria-label="Quick links">
+      <a href="index.html">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Shop</span>
+      </a>
+      <a href="index.html#catalogue">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>Search</span>
+      </a>
+      <a href="cart.html">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="10" cy="20" r="1.4" fill="currentColor" />
+          <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+        </svg>
+        <span>Cart</span>
+        <span class="mobile-bar__count" data-cart-count>0</span>
+      </a>
+      <a href="orders.html">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M12 3l8 4v10l-8 4-8-4V7z M4 7l8 4 8-4 M12 11v10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Orders</span>
+      </a>
+      <a href="index.html#help">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+          <path
+            d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <circle cx="12" cy="17.5" r="1.2" fill="currentColor" />
+        </svg>
+        <span>Help</span>
+      </a>
+    </nav>
+    <!-- Order matters: config → api → ui → this page's script -->
+    <script src="../shared/js/config.js"></script>
+    <script src="../shared/js/api.js"></script>
+    <script src="../shared/js/ui.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>
