@@ -1,36 +1,219 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Dashboard</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/admin.css">
-      </head>
-      <body>
-        <header class="admin-header">
-  <strong>[Shop name] · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
-</header>
-        <main class="container">
-          <h1>Dashboard</h1>
-  <section id="stats" class="stat-cards"></section>
-  <section><h2>Orders by status</h2><div id="orders-by-status"></div></section>
-  <section><h2>Low stock (under 5)</h2><ul id="low-stock"></ul></section>
-  <section><h2>Recent orders</h2><table id="recent-orders"></table></section>
-        </main>
-
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/index.js"></script>
-      </body>
-      </html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin · Dashboard · Voltix</title>
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a href="index.html" class="logo logo--light">
+          <img src="../assets/images/logo.svg" alt="" width="34" height="34" />
+          <span>
+            Voltix
+            <small>Admin</small>
+          </span>
+        </a>
+        <nav class="admin-nav" aria-label="Admin">
+          <a href="index.html" aria-current="page">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="orders.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7h16M9 11h6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Orders</span>
+            <span class="nav-badge" id="nav-pending" hidden></span>
+          </a>
+          <a href="products.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Products</span>
+          </a>
+          <a href="categories.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Categories</span>
+          </a>
+          <a href="customers.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1
+                  M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z
+                  M21 19v-1a4 4 0 0 0-3-3.9M15 3.1a3.5 3.5 0 0 1 0 6.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Customers</span>
+          </a>
+        </nav>
+        <div class="admin-sidebar__foot">
+          <a
+            href="../shop/index.html"
+            class="admin-sidebar__shop"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>View shop</span>
+          </a>
+          <p class="admin-sidebar__user" id="admin-user"></p>
+          <button type="button" id="logout-button" class="btn btn--light btn--sm btn--block">
+            Log out
+          </button>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <div class="page-head">
+          <div>
+            <p id="today" class="muted page-head__eyebrow"></p>
+            <h1 id="greeting">Dashboard</h1>
+          </div>
+          <div class="page-head__actions">
+            <a href="orders.html?status=pending" class="btn btn--secondary">Pending orders</a>
+            <a href="product-form.html" class="btn">+ New product</a>
+          </div>
+        </div>
+        <p id="message" hidden></p>
+        <section id="stats" class="stat-cards" aria-label="Shop statistics"></section>
+        <div class="dash-grid dash-grid--wide">
+          <section class="card" aria-labelledby="revenue-title">
+            <div class="card__head">
+              <h2 id="revenue-title">Revenue · last 14 days</h2>
+              <p id="revenue-total" class="muted"></p>
+            </div>
+            <div id="revenue-chart" class="revenue-chart"></div>
+          </section>
+          <section class="card" aria-labelledby="status-title">
+            <h2 id="status-title">Orders by status</h2>
+            <div id="orders-by-status" class="bar-chart"></div>
+          </section>
+        </div>
+        <div class="dash-grid dash-grid--three">
+          <section class="card" aria-labelledby="attention-title">
+            <div class="card__head">
+              <h2 id="attention-title">Needs attention</h2>
+              <a href="orders.html?status=pending">All →</a>
+            </div>
+            <ul id="attention" class="list-rows"></ul>
+          </section>
+          <section class="card" aria-labelledby="top-title">
+            <h2 id="top-title">Best sellers</h2>
+            <ol id="top-products" class="list-rows list-rows--ranked"></ol>
+          </section>
+          <section class="card" aria-labelledby="low-title">
+            <div class="card__head">
+              <h2 id="low-title">Low stock (under 5)</h2>
+              <a href="products.html">Products →</a>
+            </div>
+            <ul id="low-stock" class="list-rows"></ul>
+          </section>
+        </div>
+        <section class="card dash-recent" aria-labelledby="recent-title">
+          <div class="card__head">
+            <h2 id="recent-title">Recent orders</h2>
+            <a href="orders.html">View all →</a>
+          </div>
+          <div class="table-wrap"><table id="recent-orders" class="table"></table></div>
+        </section>
+      </main>
+    </div>
+    <!-- Order matters: config → api → ui → this page's script -->
+    <script src="../shared/js/config.js"></script>
+    <script src="../shared/js/api.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
