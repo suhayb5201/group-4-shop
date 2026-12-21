@@ -1,12 +1,10 @@
-// MODULE M0 · Foundation (whole team)  ·  Owner: [name]
+// MODULE M0 · Foundation (whole team)  ·  Owner: Suhayb, Mouen, Wael, Musab
 // =====================================================================
 //  api(): the ONE function every page uses to talk to the API.
 //  Do not call fetch() directly in your page scripts.
 // =====================================================================
-
 // The shop and the admin dashboard keep separate logins in the same browser.
 const AUTH_SCOPE = location.pathname.includes("/admin/") ? "admin" : "shop";
-
 const auth = {
   token: () => localStorage.getItem(`${AUTH_SCOPE}_token`),
   user: () => JSON.parse(localStorage.getItem(`${AUTH_SCOPE}_user`) || "null"),
@@ -21,7 +19,6 @@ const auth = {
   isLoggedIn: () => Boolean(localStorage.getItem(`${AUTH_SCOPE}_token`)),
   isAdmin: () => auth.user()?.role === "admin",
 };
-
 /**
  * Call the API.
  *   api("/products?sort=price_asc")
@@ -30,7 +27,6 @@ const auth = {
  */
 async function api(path, { method = "GET", body } = {}) {
   const token = auth.token();
-
   let response;
   try {
     response = await fetch(API_BASE + path, {
@@ -45,10 +41,8 @@ async function api(path, { method = "GET", body } = {}) {
   } catch {
     throw Object.assign(new Error("Cannot reach the API. Is it running?"), { status: 0 });
   }
-
   if (response.status === 204) return null;
   const data = await response.json().catch(() => ({}));
-
   if (!response.ok) {
     if (response.status === 401) auth.clear(); // token missing or expired
     const error = new Error(data.message || `Request failed (${response.status})`);
@@ -58,9 +52,7 @@ async function api(path, { method = "GET", body } = {}) {
   }
   return data;
 }
-
 // ---- Page guards: call at the top of a page script ----
-
 /** Customer pages that need a login (cart, checkout, orders). */
 function requireLogin() {
   if (!auth.isLoggedIn()) {
@@ -68,14 +60,16 @@ function requireLogin() {
     location.href = `login.html?next=${encodeURIComponent(back)}`;
   }
 }
-
 /** Every admin page except admin/login.html. */
 function requireAdmin() {
-  if (!auth.isLoggedIn() || !auth.isAdmin()) location.href = "login.html";
+if (!auth.isLoggedIn() || !auth.isAdmin()) location.href = "login.html";
 }
-
 async function logout(redirectTo = "login.html") {
-  try { await api("/auth/logout", { method: "POST" }); } catch { /* already logged out */ }
-  auth.clear();
-  location.href = redirectTo;
+try {
+await api("/auth/logout", { method: "POST" });
+} catch {
+/* already logged out */
+}
+auth.clear();
+location.href = redirectTo;
 }
