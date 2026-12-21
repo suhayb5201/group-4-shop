@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin · Orders · Voltix</title>
+    <title>Admin · Order · Voltix</title>
     <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../shared/css/base.css" />
     <link rel="stylesheet" href="css/admin.css" />
@@ -156,21 +156,74 @@
         </div>
       </aside>
       <main class="admin-main">
+        <a href="orders.html" class="back-link">← Back to orders</a>
         <div class="page-head">
-          <h1>Orders</h1>
-          <p id="result-count" class="muted"></p>
+          <h1 id="order-title">Order</h1>
+          <span id="order-badge"></span>
         </div>
-        <div id="status-tabs" class="tabs" role="tablist" aria-label="Filter by status"></div>
-        <p id="tab-hint" class="muted hint" hidden></p>
         <p id="message" hidden></p>
-        <div class="table-wrap"><table id="orders-table" class="table"></table></div>
-        <nav id="pagination" class="pagination" aria-label="Order pages"></nav>
-      </main>
-    </div>
-    <!-- Order matters: config → api → ui → this page's script -->
-    <script src="../shared/js/config.js"></script>
-    <script src="../shared/js/api.js"></script>
-    <script src="../shared/js/ui.js"></script>
-    <script src="js/orders.js"></script>
-  </body>
+        <div id="order-view" hidden>
+          <section class="card workflow" aria-labelledby="workflow-title">
+            <h2 id="workflow-title">Order progress</h2>
+            <ol id="workflow-steps" class="workflow__steps"></ol>
+            <p id="workflow-hint" class="workflow__hint"></p>
+            <div class="workflow__actions">
+              <button type="button" id="next-step" class="btn btn--lg"></button>
+              <button type="button" id="cancel-order" class="btn btn--danger">
+                Cancel order
+              </button>
+            </div>
+            <details class="workflow__manual">
+              <summary>Change status manually</summary>
+              <form id="status-form" class="inline-form" novalidate>
+                <div class="inline-form__field">
+                  <label for="status">Status</label>
+                  <select id="status">
+                    <option value="pending">pending · Order placed</option>
+                    <option value="paid">paid · Confirmed</option>
+                    <option value="shipped">shipped · On the way</option>
+                    <option value="delivered">delivered · Delivered</option>
+                    <option value="cancelled">cancelled · Cancelled</option>
+                  </select>
+                  <small data-error-for="status"></small>
+                </div>
+                <button type="submit" id="save-status" class="btn btn--secondary">Save</button>
+              </form>
+            </details>
+          </section>
+          <div class="order-grid">
+            <section class="card">
+              <h2>Customer</h2>
+              <p id="customer-name" class="strong"></p>
+              <p id="customer-email" class="muted"></p>
+            </section>
+            <section class="card">
+              <h2>Shipping address</h2>
+              <p id="shipping-address" class="pre-line"></p>
+              <p id="order-date" class="muted"></p>
+            </section>
+            <section class="card">
+              <h2>Payment</h2>
+              <p id="payment-method" class="strong"></p>
+              <p id="payment-provider" class="muted"></p>
+              <p id="payment-todo" class="payment-todo"></p>
+            </section>
+          </div>
+          <section class="card order-items-card" aria-labelledby="items-title">
+            <h2 id="items-title">Items</h2>
+            <div class="table-wrap"><table id="items-table" class="table"></table></div>
+            <p class="order-total">
+              Total:
+              <strong id="order-total"></strong>
+</p>
+</section>
+</div>
+</main>
+</div>
+<!-- Order matters: config → api → ui → this page's script -->
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/api.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/order.js"></script>
+</body>
 </html>
