@@ -1,7 +1,5 @@
 // MODULE S2 · Accounts  ·  Owner: Suhayb
-// Log in  (
-✅
- worked example from the starter + show/hide password + keep ?next)
+// Log in  (✅ worked example from the starter + show/hide password + keep ?next)
 const form = $("#login-form");
 const next = getParam("next");
 if (next) $("#register-link").href = `register.html?next=${encodeURIComponent(next)}`;
