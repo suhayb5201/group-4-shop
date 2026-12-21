@@ -1,28 +1,61 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Admin · Log in</title>
-      <link rel="stylesheet" href="../shared/css/base.css">
-      <link rel="stylesheet" href="css/admin.css">
-    </head>
-    <body>
-
-      <main class="container">
-        <h1>Admin login</h1>
-<form id="login-form" novalidate>
-  <div class="field"><label for="email">Email</label><input id="email" type="email" required><small data-error-for="email"></small></div>
-  <div class="field"><label for="password">Password</label><input id="password" type="password" required><small data-error-for="password"></small></div>
-  <button type="submit" class="btn">Log in</button>
-</form>
-<p id="message" hidden></p>
-      </main>
-
-      <!-- Order matters: config → api → ui → this page's script -->
-      <script src="../shared/js/config.js"></script>
-      <script src="../shared/js/api.js"></script>
-      <script src="../shared/js/ui.js"></script>
-      <script src="js/login.js"></script>
-    </body>
-    </html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin · Log in · Voltix</title>
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin admin--plain">
+    <header class="admin-header">
+      <div class="admin-header__inner">
+        <a href="../index.html" class="logo logo--light">
+          <img src="../assets/images/logo.svg" alt="" width="34" height="34" />
+          <span>
+            Voltix
+            <small>Admin</small>
+          </span>
+        </a>
+        <a href="../shop/index.html" class="admin-header__shop">Go to shop →</a>
+      </div>
+    </header>
+    <main class="auth-wrap">
+      <section class="card auth-card" aria-labelledby="login-title">
+        <h1 id="login-title">Admin login</h1>
+        <p class="muted">Staff only. Customer accounts can't get in.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" required />
+            <small data-error-for="email"></small>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" type="password" autocomplete="current-password" required />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <small data-error-for="password"></small>
+          </div>
+          <button type="submit" class="btn btn--lg">Log in</button>
+        </form>
+        <p id="message" hidden></p>
+      </section>
+    </main>
+    <!-- Order matters: config → api → ui → this page's script -->
+    <script src="../shared/js/config.js"></script>
+    <script src="../shared/js/api.js"></script>
+    <script src="../shared/js/ui.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>
