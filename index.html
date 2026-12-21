@@ -1,16 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>[Shop name]</title>
-  <link rel="stylesheet" href="shared/css/base.css">
-</head>
-<body>
-  <main class="container">
-    <h1>[Shop name]</h1>
-    <p><a class="btn" href="shop/index.html">Open the shop</a>
-       <a class="btn btn--secondary" href="admin/login.html">Admin dashboard</a></p>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voltix · Mini Shop</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="shared/css/base.css" />
+  </head>
+  <body class="landing">
+    <main class="landing__main">
+      <img
+        class="landing__logo"
+        src="assets/images/logo.svg"
+        alt="Voltix logo"
+        width="72"
+        height="72"
+      />
+      <h1>Voltix</h1>
+      <p class="landing__lead">Electronics &amp; accessories · Mini Shop by Group 4</p>
+      <div class="landing__cards">
+        <a class="landing-card" href="shop/index.html">
+          <span class="landing-card__title">Open the shop</span>
+          <span class="landing-card__text">Browse products, add to cart and check out.</span>
+        </a>
+        <a class="landing-card" href="admin/login.html">
+          <span class="landing-card__title">Admin dashboard</span>
+          <span class="landing-card__text">
+            Manage products, categories, orders and customers.
+          </span>
+        </a>
+      </div>
+    </main>
+  </body>
 </html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img"
+aria-label="Bank transfer">
+<rect width="48" height="48" rx="12" fill="#fff3df"/>
+<g fill="none" stroke="#0b1f3f" stroke-width="2.6" stroke-linecap="round"
+stroke-linejoin="round">
+<path d="M10 19l14-8 14 8z" fill="#ffffff"/>
+<path d="M13 22v10M20 22v10M28 22v10M35 22v10M10 36h28"/>
+</g>
+</svg>
