@@ -1,43 +1,259 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Product</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/admin.css">
-      </head>
-      <body>
-        <header class="admin-header">
-  <strong>[Shop name] · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
-</header>
-        <main class="container">
-          <a href="products.html">← Back to products</a>
-  <h1 id="form-title">New product</h1>
-  <form id="product-form" novalidate>
-    <div class="field"><label for="name">Name</label><input id="name" required><small data-error-for="name"></small></div>
-    <div class="field"><label for="category_id">Category</label><select id="category_id"></select><small data-error-for="category_id"></small></div>
-    <div class="field"><label for="price">Price</label><input id="price" type="number" step="0.01" min="0" required><small data-error-for="price"></small></div>
-    <div class="field"><label for="stock">Stock</label><input id="stock" type="number" min="0" required><small data-error-for="stock"></small></div>
-    <div class="field"><label for="image_url">Image URL</label><input id="image_url" type="url"><small data-error-for="image_url"></small></div>
-    <div class="field"><label for="description">Description</label><textarea id="description" rows="4"></textarea></div>
-    <button type="submit" class="btn">Save</button>
-  </form>
-  <p id="message" hidden></p>
-        </main>
-
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/product-form.js"></script>
-      </body>
-      </html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin · Product · Voltix</title>
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a href="index.html" class="logo logo--light">
+          <img src="../assets/images/logo.svg" alt="" width="34" height="34" />
+          <span>
+            Voltix
+            <small>Admin</small>
+          </span>
+        </a>
+        <nav class="admin-nav" aria-label="Admin">
+          <a href="index.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="orders.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7h16M9 11h6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Orders</span>
+            <span class="nav-badge" id="nav-pending" hidden></span>
+          </a>
+          <a href="products.html" aria-current="page">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Products</span>
+          </a>
+          <a href="categories.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Categories</span>
+          </a>
+          <a href="customers.html">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1
+                  M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z
+                  M21 19v-1a4 4 0 0 0-3-3.9M15 3.1a3.5 3.5 0 0 1 0 6.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Customers</span>
+          </a>
+        </nav>
+        <div class="admin-sidebar__foot">
+          <a
+            href="../shop/index.html"
+            class="admin-sidebar__shop"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>View shop</span>
+          </a>
+          <p class="admin-sidebar__user" id="admin-user"></p>
+          <button type="button" id="logout-button" class="btn btn--light btn--sm btn--block">
+            Log out
+          </button>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <a href="products.html" class="back-link">← Back to products</a>
+        <h1 id="form-title">New product</h1>
+        <p id="message" hidden></p>
+        <div class="form-layout">
+          <form id="product-form" class="card" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                placeholder="Brand + model, e.g. Samsung Galaxy S25 Ultra 256GB"
+                required
+              />
+              <small data-error-for="name"></small>
+            </div>
+            <div class="field">
+              <label for="category_id">Category</label>
+              <select id="category_id">
+                <option value="">No category</option>
+              </select>
+              <small data-error-for="category_id"></small>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="price">Price (LYD)</label>
+                <input id="price" type="number" step="0.01" min="0" required />
+                <small data-error-for="price"></small>
+              </div>
+              <div class="field">
+                <label for="was">Old price (optional)</label>
+                <input id="was" type="number" step="1" min="0" placeholder="Shows a discount" />
+                <small id="was-error" class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="stock">Stock</label>
+                <input id="stock" type="number" min="0" step="1" value="0" required />
+                <small data-error-for="stock"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="image_url">Image URL</label>
+              <input
+                id="image_url"
+                type="url"
+                placeholder="https://… (white background PNG works best)"
+              />
+              <small data-error-for="image_url"></small>
+            </div>
+            <div class="field">
+              <div class="field__label-row">
+                <label for="description">Description &amp; specifications</label>
+                <div class="template-picker">
+                  <label for="template" class="sr-only">Specification template</label>
+                  <select id="template">
+                    <option value="">Insert a spec template…</option>
+                    <option value="phone">Smartphone</option>
+                    <option value="tablet">Tablet</option>
+                    <option value="laptop">Laptop</option>
+                    <option value="desktop">Desktop PC</option>
+                    <option value="monitor">Monitor</option>
+                    <option value="gpu">Graphics card</option>
+                    <option value="cpu">Processor</option>
+                    <option value="audio">Headphones / speaker</option>
+                    <option value="watch">Smartwatch</option>
+                    <option value="generic">Other</option>
+                  </select>
+                </div>
+              </div>
+              <textarea id="description" rows="14" spellcheck="false"></textarea>
+              <small class="muted field__help">
+                First line: a short summary. Then “## Group” headings and “Specification:
+                Details” rows.
+              </small>
+              <small data-error-for="description"></small>
+            </div>
+            <button type="submit" class="btn btn--lg">Save product</button>
+          </form>
+          <aside class="form-side">
+            <section class="card preview-card" aria-labelledby="preview-title">
+              <h2 id="preview-title">Image preview</h2>
+              <img
+                id="image-preview"
+                src="../assets/images/categories/default.svg"
+                alt="Image preview"
+              />
+              <p id="preview-note" class="muted">Paste an image URL to see it here.</p>
+            </section>
+            <section class="card" aria-labelledby="specs-preview-title">
+              <h2 id="specs-preview-title">Specifications preview</h2>
+              <div id="specs-preview" class="specs-preview"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <!-- Order matters: config → api → ui → this page's script -->
+    <script src="../shared/js/config.js"></script>
+    <script src="../shared/js/api.js"></script>
+    <script src="../shared/js/ui.js"></script>
+    <script src="js/product-form.js"></script>
+  </body>
+</html>
